@@ -40,7 +40,6 @@ button,a.btn{display:block;width:100%;text-align:center;text-decoration:none;fon
 <pre id="msg"></pre>
 <a class="btn go" id="wa" target="_blank" rel="noopener noreferrer" href="#">Send privately on WhatsApp</a>
 <a class="btn alt" id="sm" href="#" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Send as a text message</a>
-<a class="btn alt" id="lk" href="#" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Send as a link on WhatsApp</a>
 <div class="small" style="margin-top:10px">🔒 This opens a private message to HeartWork only. It does not go to any group, even if you found this link in a group chat. Just press send.</div>
 <button class="alt" id="ed" type="button">Change something</button>
 <div class="small" id="cm"></div>
@@ -55,7 +54,7 @@ function build(){var n=$("name").value.trim(),d=$("date").value,t=$("time").valu
  if(e.length)return{err:"Please add "+e.join(", ").replace(/, ([^,]*)$/," and $1")+"."};
  return{text:"✦ HeartWork reading details ✦\nName: "+n+"\nBirth date: "+d+"\nBirth time: "+(u?"I don’t know":t)+"\nBirthplace: "+p+"\nKeep my details with HeartWork: "+($("opt").checked?"yes":"no")+"\n(Confidential: for my reading only.)"}}
 $("f").addEventListener("submit",function(ev){ev.preventDefault();var r=build();$("err").textContent=r.err||"";if(r.err)return;
- $("msg").textContent=r.text;$("wa").href=WA?("https://wa.me/"+WA+"?text="+encodeURIComponent(r.text)):"#";$("wa").style.display=WA?"block":"none";$("sm").href=WA?("sms:+"+WA+"?&body="+encodeURIComponent(r.text)):"#";$("sm").style.display=WA?"block":"none";var LK="https://claude.ai/artifact/FCC5woaF9vVpFumSjgRVZd#hw="+encodeURIComponent(r.text);$("lk").href=WA?("https://wa.me/"+WA+"?text="+encodeURIComponent("✦ My HeartWork reading details (a link for HeartWork)\n"+LK)):"#";
+ $("msg").textContent=r.text;$("wa").href=WA?("https://wa.me/"+WA+"?text="+encodeURIComponent(r.text)):"#";$("wa").style.display=WA?"block":"none";$("sm").href=WA?("sms:+"+WA+"?&body="+encodeURIComponent(r.text)):"#";$("sm").style.display=WA?"block":"none";
  $("f").style.display="none";$("out").style.display="block";window.scrollTo(0,0)});
 $("ed").addEventListener("click",function(){$("out").style.display="none";$("f").style.display="block";$("cm").textContent=""});
 
